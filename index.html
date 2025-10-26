@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Informatique — Portfolio & Services</title>
+  <meta name="description" content="A clean, responsive single-file website template about informatique (computer science)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#071226 0%, var(--bg) 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+    .container{max-width:1100px;margin:32px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:grid;place-items:center;font-weight:800;color:#071226}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));border-radius:var(--radius);padding:22px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+
+    .intro h2{margin:0 0 8px 0;font-size:28px}
+    .intro p{color:var(--muted);line-height:1.6}
+
+    .cta{display:flex;gap:10px;margin-top:16px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#071226}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Right column quick info */
+    .quick{display:flex;flex-direction:column;gap:12px}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:var(--glass)}
+    .stat b{font-size:20px}
+    .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass-2);font-weight:600;color:var(--muted);font-size:13px}
+
+    /* Projects */
+    .projects{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .proj{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03)}
+    .proj h3{margin:0 0 6px 0}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+    .service{padding:18px;border-radius:12px;background:var(--glass);min-height:120px}
+    .service h4{margin:0 0 6px 0}
+
+    /* Blog list */
+    .blog-list{margin-top:26px;display:grid;gap:12px}
+    .blog-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--glass-2)}
+    .thumb{width:84px;height:64px;border-radius:8px;background:linear-gradient(90deg,#334155,#0f1724);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    footer{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* Contact form */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:110px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects,.services{grid-template-columns:repeat(2,1fr)}
+      .container{padding:18px}
+    }
+    @media (max-width:640px){
+      .projects,.services{grid-template-columns:1fr}
+      nav{display:none}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .flex{display:flex;gap:12px;align-items:center}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IT</div>
+        <div>
+          <h1>Informatique — Smart Access</h1>
+          <p class="lead">Web, software & systems — a compact showcase template</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="card intro">
+        <h2>Computer Science & IT solutions</h2>
+        <p>Welcome! This template is a single-file website (HTML/CSS/JS) you can edit and publish instantly. It includes interactive UI bits: project filtering, theme toggle, contact validation, and a small blog preview.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" id="hireBtn">Hire me</button>
+          <button class="btn btn-ghost" id="themeToggle">Toggle Theme</button>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>About</h3>
+          <p class="muted">I build websites, scripts, and small systems. Below are example projects and services — replace them with your work and text.</p>
+          <div class="stack">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Python</span>
+            <span class="chip">DevOps</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quick">
+        <div class="stat">
+          <div>
+            <div class="muted">Clients</div>
+            <b>24+</b>
+          </div>
+          <div class="pill">Remote</div>
+        </div>
+
+        <div class="stat">
+          <div>
+            <div class="muted">Projects</div>
+            <b>12</b>
+          </div>
+          <div class="pill">Active</div>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <h4 style="margin:0 0 8px 0">Quick Links</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#projects" class="muted">View Projects →</a>
+            <a href="#services" class="muted">Our Services →</a>
+            <a href="#contact" class="muted">Get in touch →</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2 style="margin-top:22px">Projects</h2>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <input id="search" placeholder="Search projects..." style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+        <select id="filter" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+          <option value="all">All</option>
+          <option value="web">Web</option>
+          <option value="ml">ML</option>
+          <option value="infra">Infra</option>
+        </select>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="proj" data-type="web">
+          <h3>Portfolio Website</h3>
+          <p>Single-page responsive portfolio with animations and contact form integration.</p>
+        </article>
+        <article class="proj" data-type="ml">
+          <h3>Image Classifier</h3>
+          <p>Small ML prototype that classifies images using transfer learning.</p>
+        </article>
+        <article class="proj" data-type="infra">
+          <h3>CI/CD Pipeline</h3>
+          <p>Automated build & deployment pipeline for microservices.</p>
+        </article>
+        <article class="proj" data-type="web">
+          <h3>E‑commerce Frontend</h3>
+          <p>Fast, accessible product listing and checkout UI.</p>
+        </article>
+        <article class="proj" data-type="infra">
+          <h3>Monitoring Stack</h3>
+          <p>Prometheus + Grafana dashboards, alerting & logs aggregation.</p>
+        </article>
+        <article class="proj" data-type="ml">
+          <h3>Text Summarizer</h3>
+          <p>Serverless function that summarizes long articles on demand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 style="margin-top:28px">Services</h2>
+      <div class="services">
+        <div class="service">
+          <h4>Web Development</h4>
+          <p class="muted">Modern, accessible front-ends, responsive design, and performance optimization.</p>
+        </div>
+        <div class="service">
+          <h4>Machine Learning</h4>
+          <p class="muted">Prototyping models, evaluation, and deployment for small-to-medium datasets.</p>
+        </div>
+        <div class="service">
+          <h4>DevOps & Infra</h4>
+          <p class="muted">CI/CD, monitoring, cloud infra design, and automation scripts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2 style="margin-top:28px">Latest Posts</h2>
+      <div class="blog-list">
+        <article class="blog-item">
+          <div class="thumb">AI</div>
+          <div>
+            <strong>How transfer learning saves training time</strong>
+            <div class="muted">Oct 2025 • 6 min read</div>
+          </div>
+        </article>
+
+        <article class="blog-item">
+          <div class="thumb">Web</div>
+          <div>
+            <strong>Optimizing web fonts for performance</strong>
+            <div class="muted">Sep 2025 • 4 min read</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="margin-top:28px">Contact</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="contactForm">
+          <div class="contact-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div style="grid-column:1 / -1">
+              <label for="message">Message</label>
+              <textarea id="message" required placeholder="Tell me about your project"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <button class="btn btn-ghost" type="button" id="clear">Clear</button>
+          </div>
+          <div id="formMsg" style="margin-top:10px;color:var(--muted);"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Informatique — Smart Access</div>
+      <div class="muted">Made with ❤️ — Single-file HTML</div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactive behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (switch between dark and light by inverting colors)
+    const themeToggle = document.getElementById('themeToggle');
+    let light = false;
+    themeToggle.addEventListener('click', ()=>{
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#334155');
+        document.documentElement.style.setProperty('--accent','#0ea5e9');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.04)');
+        document.documentElement.style.setProperty('color-scheme','light');
+        document.body.style.color = '#071022';
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#94a3b8');
+        document.documentElement.style.setProperty('--accent','#7c3aed');
+        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.04)');
+        document.documentElement.style.setProperty('color-scheme','dark');
+        document.body.style.color = '#e6eef8';
+      }
+    });
+
+    // Project filtering
+    const filter = document.getElementById('filter');
+    const search = document.getElementById('search');
+    const projects = Array.from(document.querySelectorAll('.proj'));
+    function applyFilter(){
+      const q = search.value.trim().toLowerCase();
+      const f = filter.value;
+      projects.forEach(p=>{
+        const text = (p.textContent || '').toLowerCase();
+        const type = p.getAttribute('data-type');
+        const matchesQuery = q === '' || text.includes(q);
+        const matchesFilter = f === 'all' || type === f;
+        p.style.display = (matchesQuery && matchesFilter) ? 'block' : 'none';
+      })
+    }
+    search.addEventListener('input', applyFilter);
+    filter.addEventListener('change', applyFilter);
+
+    // Contact form (mock)
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = 'Please fill every field.';
+        return;
+      }
+      formMsg.textContent = 'Thanks — your message was received (demo).';
+      form.reset();
+    });
+
+    document.getElementById('clear').addEventListener('click', ()=>{ form.reset(); formMsg.textContent=''; });
+
+    document.getElementById('hireBtn').addEventListener('click', ()=>{
+      location.hash = '#contact';
+      document.getElementById('name').focus();
+    })
+
+    // Accessibility: keyboard focus outline
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.style.outline = 'none';
+    });
+
+    // simple progressive enhancement: remember theme preference (localStorage)
+    try{
+      const saved = localStorage.getItem('site-theme');
+      if(saved === 'light'){ themeToggle.click(); }
+      themeToggle.addEventListener('click', ()=>{
+        localStorage.setItem('site-theme', light ? 'light' : 'dark');
+      })
+    }catch(e){/* ignore */}
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Informatique — Portfolio & Services</title>
+  <meta name="description" content="A clean, responsive single-file website template about informatique (computer science)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#071226 0%, var(--bg) 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+
+    .container{max-width:1100px;margin:32px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:grid;place-items:center;font-weight:800;color:#071226}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));border-radius:var(--radius);padding:22px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+
+    .intro h2{margin:0 0 8px 0;font-size:28px}
+    .intro p{color:var(--muted);line-height:1.6}
+
+    .cta{display:flex;gap:10px;margin-top:16px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#071226}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Right column quick info */
+    .quick{display:flex;flex-direction:column;gap:12px}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:var(--glass)}
+    .stat b{font-size:20px}
+    .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass-2);font-weight:600;color:var(--muted);font-size:13px}
+
+    /* Projects */
+    .projects{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .proj{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03)}
+    .proj h3{margin:0 0 6px 0}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+    .service{padding:18px;border-radius:12px;background:var(--glass);min-height:120px}
+    .service h4{margin:0 0 6px 0}
+
+    /* Blog list */
+    .blog-list{margin-top:26px;display:grid;gap:12px}
+    .blog-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--glass-2)}
+    .thumb{width:84px;height:64px;border-radius:8px;background:linear-gradient(90deg,#334155,#0f1724);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    footer{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* Contact form */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:110px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects,.services{grid-template-columns:repeat(2,1fr)}
+      .container{padding:18px}
+    }
+    @media (max-width:640px){
+      .projects,.services{grid-template-columns:1fr}
+      nav{display:none}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .flex{display:flex;gap:12px;align-items:center}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IT</div>
+        <div>
+          <h1>Informatique — Smart Access</h1>
+          <p class="lead">Web, software & systems — a compact showcase template</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="card intro">
+        <h2>Computer Science & IT solutions</h2>
+        <p>Welcome! This template is a single-file website (HTML/CSS/JS) you can edit and publish instantly. It includes interactive UI bits: project filtering, theme toggle, contact validation, and a small blog preview.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" id="hireBtn">Hire me</button>
+          <button class="btn btn-ghost" id="themeToggle">Toggle Theme</button>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>About</h3>
+          <p class="muted">I build websites, scripts, and small systems. Below are example projects and services — replace them with your work and text.</p>
+          <div class="stack">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Python</span>
+            <span class="chip">DevOps</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quick">
+        <div class="stat">
+          <div>
+            <div class="muted">Clients</div>
+            <b>24+</b>
+          </div>
+          <div class="pill">Remote</div>
+        </div>
+
+        <div class="stat">
+          <div>
+            <div class="muted">Projects</div>
+            <b>12</b>
+          </div>
+          <div class="pill">Active</div>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <h4 style="margin:0 0 8px 0">Quick Links</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a href="#projects" class="muted">View Projects →</a>
+            <a href="#services" class="muted">Our Services →</a>
+            <a href="#contact" class="muted">Get in touch →</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2 style="margin-top:22px">Projects</h2>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <input id="search" placeholder="Search projects..." style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+        <select id="filter" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+          <option value="all">All</option>
+          <option value="web">Web</option>
+          <option value="ml">ML</option>
+          <option value="infra">Infra</option>
+        </select>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="proj" data-type="web">
+          <h3>Portfolio Website</h3>
+          <p>Single-page responsive portfolio with animations and contact form integration.</p>
+        </article>
+        <article class="proj" data-type="ml">
+          <h3>Image Classifier</h3>
+          <p>Small ML prototype that classifies images using transfer learning.</p>
+        </article>
+        <article class="proj" data-type="infra">
+          <h3>CI/CD Pipeline</h3>
+          <p>Automated build & deployment pipeline for microservices.</p>
+        </article>
+        <article class="proj" data-type="web">
+          <h3>E‑commerce Frontend</h3>
+          <p>Fast, accessible product listing and checkout UI.</p>
+        </article>
+        <article class="proj" data-type="infra">
+          <h3>Monitoring Stack</h3>
+          <p>Prometheus + Grafana dashboards, alerting & logs aggregation.</p>
+        </article>
+        <article class="proj" data-type="ml">
+          <h3>Text Summarizer</h3>
+          <p>Serverless function that summarizes long articles on demand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 style="margin-top:28px">Services</h2>
+      <div class="services">
+        <div class="service">
+          <h4>Web Development</h4>
+          <p class="muted">Modern, accessible front-ends, responsive design, and performance optimization.</p>
+        </div>
+        <div class="service">
+          <h4>Machine Learning</h4>
+          <p class="muted">Prototyping models, evaluation, and deployment for small-to-medium datasets.</p>
+        </div>
+        <div class="service">
+          <h4>DevOps & Infra</h4>
+          <p class="muted">CI/CD, monitoring, cloud infra design, and automation scripts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2 style="margin-top:28px">Latest Posts</h2>
+      <div class="blog-list">
+        <article class="blog-item">
+          <div class="thumb">AI</div>
+          <div>
+            <strong>How transfer learning saves training time</strong>
+            <div class="muted">Oct 2025 • 6 min read</div>
+          </div>
+        </article>
+
+        <article class="blog-item">
+          <div class="thumb">Web</div>
+          <div>
+            <strong>Optimizing web fonts for performance</strong>
+            <div class="muted">Sep 2025 • 4 min read</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="margin-top:28px">Contact</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="contactForm">
+          <div class="contact-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div style="grid-column:1 / -1">
+              <label for="message">Message</label>
+              <textarea id="message" required placeholder="Tell me about your project"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <button class="btn btn-ghost" type="button" id="clear">Clear</button>
+          </div>
+          <div id="formMsg" style="margin-top:10px;color:var(--muted);"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Informatique — Smart Access</div>
+      <div class="muted">Made with ❤️ — Single-file HTML</div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactive behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (switch between dark and light by inverting colors)
+    const themeToggle = document.getElementById('themeToggle');
+    let light = false;
+    themeToggle.addEventListener('click', ()=>{
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#334155');
+        document.documentElement.style.setProperty('--accent','#0ea5e9');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.04)');
+        document.documentElement.style.setProperty('color-scheme','light');
+        document.body.style.color = '#071022';
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--muted','#94a3b8');
+        document.documentElement.style.setProperty('--accent','#7c3aed');
+        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.04)');
+        document.documentElement.style.setProperty('color-scheme','dark');
+        document.body.style.color = '#e6eef8';
+      }
+    });
+
+    // Project filtering
+    const filter = document.getElementById('filter');
+    const search = document.getElementById('search');
+    const projects = Array.from(document.querySelectorAll('.proj'));
+    function applyFilter(){
+      const q = search.value.trim().toLowerCase();
+      const f = filter.value;
+      projects.forEach(p=>{
+        const text = (p.textContent || '').toLowerCase();
+        const type = p.getAttribute('data-type');
+        const matchesQuery = q === '' || text.includes(q);
+        const matchesFilter = f === 'all' || type === f;
+        p.style.display = (matchesQuery && matchesFilter) ? 'block' : 'none';
+      })
+    }
+    search.addEventListener('input', applyFilter);
+    filter.addEventListener('change', applyFilter);
+
+    // Contact form (mock)
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = 'Please fill every field.';
+        return;
+      }
+      formMsg.textContent = 'Thanks — your message was received (demo).';
+      form.reset();
+    });
+
+    document.getElementById('clear').addEventListener('click', ()=>{ form.reset(); formMsg.textContent=''; });
+
+    document.getElementById('hireBtn').addEventListener('click', ()=>{
+      location.hash = '#contact';
+      document.getElementById('name').focus();
+    })
+
+    // Accessibility: keyboard focus outline
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.style.outline = 'none';
+    });
+
+    // simple progressive enhancement: remember theme preference (localStorage)
+    try{
+      const saved = localStorage.getItem('site-theme');
+      if(saved === 'light'){ themeToggle.click(); }
+      themeToggle.addEventListener('click', ()=>{
+        localStorage.setItem('site-theme', light ? 'light' : 'dark');
+      })
+    }catch(e){/* ignore */}
+  </script>
+
+
+    <!-- AI Assistant (basic, client-side) -->
+    <section id="ai" style="margin-top:28px">
+      <h2>AI Assistant (Demo)</h2>
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start;flex-direction:column">
+          <label for="aiInput" class="muted">Ask the assistant about research, courses, projects, or request a short summary or code template.</label>
+          <textarea id="aiInput" placeholder="Write a question or paste text to summarize..." style="width:100%;min-height:90px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" id="askAI">Ask AI</button>
+            <button class="btn btn-ghost" id="clearAI">Clear</button>
+          </div>
+
+          <div id="aiStatus" class="muted" style="margin-top:8px">This assistant runs locally in your browser (demo).</div>
+
+          <div id="aiResp" style="margin-top:12px;padding:12px;border-radius:10px;background:var(--glass-2);min-height:64px"></div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Simple client-side 'AI' — rule-based demo only
+      function summarizeText(text, maxChars=300){
+        // naive extractive summarizer: take first N characters and sentence-break trimming
+        const trimmed = text.trim();
+        if(trimmed.length <= maxChars) return trimmed;
+        let cut = trimmed.slice(0, maxChars);
+        const lastDot = cut.lastIndexOf('.');
+        if(lastDot > Math.floor(maxChars*0.5)) cut = cut.slice(0, lastDot+1);
+        return cut + ' ...';
+      }
+
+      function generateCodeSnippet(topic){
+        // small templates for common requests
+        topic = topic.toLowerCase();
+        if(topic.includes('rest api') || topic.includes('api')){
+          return `// Express.js minimal REST API\nconst express = require('express');\nconst app = express();\napp.use(express.json());\napp.get('/ping',(req,res)=>res.json({pong:true}));\napp.post('/echo',(req,res)=>res.json(req.body));\napp.listen(3000, ()=>console.log('listening'))`;
+        }
+        if(topic.includes('ml') || topic.includes('model')){
+          return `# Python (scikit-learn) simple classifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nclf = make_pipeline(TfidfVectorizer(), LogisticRegression())\n# X_train, y_train = ...\n# clf.fit(X_train, y_train)`;
+        }
+        if(topic.includes('html') || topic.includes('frontend')){
+          return `<!-- Minimal responsive card -->\n<div style="max-width:360px;padding:16px;border-radius:12px;border:1px solid #ddd">\n  <h3>Card title</h3>\n  <p>Short description...</p>\n</div>`;
+        }
+        // default: give a short study plan
+        return `Study plan (2 weeks):\n1) Review core algorithms (sorting, graphs).\n2) Build a small project (web + backend).\n3) Read 1 research paper and summarize it.`;
+      }
+
+      function answerQuestion(q){
+        const ql = q.toLowerCase();
+        // canned answers for academic style
+        if(ql.includes('what is computer science') || ql.includes('define computer science')){
+          return 'Computer Science studies computation, algorithms, and information systems. It spans theory (algorithms, complexity), systems (OS, networking), and applications (AI, software engineering).';
+        }
+        if(ql.includes('how to write a research paper') || ql.includes('research paper')){
+          return 'Write an abstract, introduction (motivation), related work, methods, experiments/results, discussion, conclusion, and references. Keep clarity and reproducibility in mind.';
+        }
+        if(ql.includes('project idea') || ql.includes('ideas')){
+          return 'Ideas: (1) Lightweight plagiarism detector for student essays; (2) Accessibility auditing tool for web pages; (3) Transfer learning for small medical image datasets.';
+        }
+        if(ql.includes('summarize') || ql.includes('short summary') || ql.includes('shortly')){
+          return summarizeText(q.replace(/summarize|short summary|explain:/gi, '').trim() || q);
+        }
+        if(ql.includes('code') || ql.includes('example') || ql.includes('template')){
+          return generateCodeSnippet(q);
+        }
+        // fallback: attempt extractive summary if long
+        if(q.length > 120) return summarizeText(q, 400);
+        // otherwise generic helpful reply
+        return "That's an interesting question — consider specifying if you want an explanation, a study plan, a short summary, or a code example. For now, try asking 'Give me a short summary of ...' or 'Show a code example for ...'.";
+      }
+
+      const askBtn = document.getElementById('askAI');
+      const clearBtn = document.getElementById('clearAI');
+      const aiInput = document.getElementById('aiInput');
+      const aiResp = document.getElementById('aiResp');
+      const aiStatus = document.getElementById('aiStatus');
+
+      askBtn.addEventListener('click', ()=>{
+        const q = aiInput.value.trim();
+        if(!q){ aiResp.textContent = 'Please enter a question or text to summarize.'; return; }
+        aiStatus.textContent = 'Thinking... (local demo)';
+        aiResp.textContent = '';
+        // simulate processing time
+        setTimeout(()=>{
+          try{
+            const ans = answerQuestion(q);
+            // if code-like response, display in a code block
+            const isCode = /\n/.test(ans) || ans.includes('const ') || ans.includes('import ');
+            if(isCode){
+              aiResp.innerHTML = '<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;margin:0">'+escapeHtml(ans)+'</pre>';
+            } else {
+              aiResp.textContent = ans;
+            }
+            aiStatus.textContent = 'Done (demo)';
+          }catch(e){
+            aiResp.textContent = 'Error generating response.';
+            aiStatus.textContent = '';
+          }
+        }, 700);
+      });
+
+      clearBtn.addEventListener('click', ()=>{ aiInput.value=''; aiResp.textContent=''; aiStatus.textContent='This assistant runs locally in your browser (demo).'; });
+
+      function escapeHtml(str){
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+    </script>
+
+  </body>
+</html>
